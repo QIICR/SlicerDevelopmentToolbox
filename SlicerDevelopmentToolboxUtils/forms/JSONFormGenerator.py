@@ -257,9 +257,9 @@ class JSONEnumField(AbstractFieldWidget):
 
   def __setupComboBox(self):
     elem = qt.QComboBox()
-    elem.connect("currentIndexChanged(QString)",
+    elem.connect("currentTextChanged(QString)",
                  lambda text: self._updateData(self.title, text))
-    self.destroyed.connect(lambda: elem.disconnect("currentIndexChanged(QString)"))
+    self.destroyed.connect(lambda: elem.disconnect("currentTextChanged(QString)"))
     elem.addItems(self._schema["enum"])
     return elem
 
