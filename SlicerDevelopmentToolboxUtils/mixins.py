@@ -370,8 +370,8 @@ class ModuleWidgetMixin(GeneralModuleMixin, UICreationHelpers):
 
   @staticmethod
   def jumpSliceNodeToTarget(sliceNode, targetNode, index):
-    point = [0,0,0,0]
-    targetNode.GetMarkupPointWorld(index, 0, point)
+    point = [0,0,0]
+    targetNode.GetNthControlPointPositionWorld(index, point)
     sliceNode.JumpSlice(point[0], point[1], point[2])
 
   @staticmethod
